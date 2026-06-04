@@ -1,0 +1,102 @@
+@use '../../../styles/variables' as *;
+
+.button-patterns {
+  position: relative;
+  background: linear-gradient(145deg, $bg-surface 0%, $bg-elevated 100%);
+  border: 1px solid $border-default;
+  border-radius: 20px;
+  width: 164px;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 28px 18px 22px;
+  text-decoration: none;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  box-shadow: $shadow-md, $shadow-inset;
+
+  // spotlight desde arriba
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: radial-gradient(
+      ellipse at 50% -10%,
+      $border-subtle 0%,
+      transparent 60%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  // borde brillante animado
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 21px;
+    background: linear-gradient(135deg, $color-primary, $color-secondary, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  &:hover {
+    transform: translateY(-10px) scale(1.04);
+    border-color: $border-strong;
+    box-shadow: $shadow-lg, $shadow-glow-md, $shadow-glow-lg, $shadow-inset;
+
+    &::before { opacity: 1; }
+    &::after  { opacity: 1; }
+
+    img {
+      transform: scale(1.15) rotate(-5deg);
+      filter: drop-shadow(0 4px 16px rgba(99, 102, 241, 0.5));
+    }
+
+    p {
+      color: $color-primary-light;
+      letter-spacing: 2.8px;
+    }
+  }
+
+  &:active {
+    transform: translateY(-4px) scale(1.01);
+  }
+
+  img {
+    width: 70px;
+    height: 70px;
+    border-radius: 8px;
+    object-fit: contain;
+    order: 1;
+    filter: drop-shadow(0 2px 10px rgba(99, 102, 241, 0.25));
+    transition:
+      transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+      filter 0.3s ease;
+  }
+
+  p {
+    order: 2;
+    margin: 0;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: center;
+    color: $text-secondary;
+    transition:
+      color 0.25s ease,
+      letter-spacing 0.25s ease;
+  }
+}
