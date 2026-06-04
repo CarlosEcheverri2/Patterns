@@ -1,0 +1,51 @@
+// ─── Breakpoints ─────────────────────────────────────────────────────────────
+$bp-sm:  576px;
+$bp-md:  768px;
+$bp-lg: 1200px;
+
+
+// ─── Fondos ──────────────────────────────────────────────────────────────────
+$bg-base:     #07080e;   // fondo raíz del body
+$bg-surface:  #0d0e18;   // tarjetas / primer nivel
+$bg-elevated: #13152a;   // paneles elevados
+$bg-overlay:  #1a1d35;   // modales, tooltips
+
+
+// ─── Acento principal (índigo eléctrico) ─────────────────────────────────────
+$color-primary:        #6366f1;              // indigo-500
+$color-primary-light:  #818cf8;              // indigo-400 — texto activo
+$color-primary-hover:  #4f46e5;              // indigo-600 — hover de botones
+$color-primary-dim:    rgba(99, 102, 241, 0.08);
+$color-primary-subtle: rgba(99, 102, 241, 0.16);
+
+// Acento secundario (violet) para gradientes y detalles
+$color-secondary:      #a78bfa;              // violet-400
+
+
+// ─── Texto ───────────────────────────────────────────────────────────────────
+$text-heading:   #f0f2ff;
+$text-primary:   #c8cce8;
+$text-secondary: #6b7280;
+$text-accent:    #818cf8;
+$text-disabled:  #3d4058;
+
+
+// ─── Bordes ──────────────────────────────────────────────────────────────────
+$border-faint:   rgba(99, 102, 241, 0.10);
+$border-subtle:  rgba(99, 102, 241, 0.18);
+$border-default: rgba(99, 102, 241, 0.28);
+$border-strong:  rgba(99, 102, 241, 0.70);
+$border-solid:   #2d2f6e;
+$border-light:   rgba(255, 255, 255, 0.06);
+
+
+// ─── Sombras ─────────────────────────────────────────────────────────────────
+$shadow-sm:      0 2px 8px  rgba(0, 0, 0, 0.45);
+$shadow-md:      0 4px 24px rgba(0, 0, 0, 0.55);
+$shadow-lg:      0 24px 56px rgba(0, 0, 0, 0.70);
+
+$shadow-glow-sm: 0 0 12px rgba(99, 102, 241, 0.20);
+$shadow-glow-md: 0 0 28px rgba(99, 102, 241, 0.25);
+$shadow-glow-lg: 0 0 64px rgba(99, 102, 241, 0.10);
+
+$shadow-inset:   inset 0 1px 0 rgba(255, 255, 255, 0.07);
