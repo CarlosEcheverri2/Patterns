@@ -1,4 +1,4 @@
-import { PATTERNS } from "../constants/patters";
+import { PATTERNS } from "../../constants/patters";
 import PattersButton from "./pattersButton/pattersButton.component";
 import styles from "./home.module.scss";
 

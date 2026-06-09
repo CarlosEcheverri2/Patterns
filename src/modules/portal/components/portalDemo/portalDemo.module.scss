@@ -1,0 +1,256 @@
+@use '../../../../styles/variables' as *;
+
+.portal-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  flex: 1;
+  min-height: 0;
+
+  &__scene {
+    flex: 1;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    border-radius: 12px;
+    border: 1px dashed $border-subtle;
+    background: radial-gradient(
+      ellipse 60% 50% at 50% 60%,
+      rgba(99, 102, 241, 0.07) 0%,
+      transparent 70%
+    );
+    padding: 2rem;
+  }
+
+  // ── Nodos del árbol DOM ──────────────────────────────────────────────────────
+
+  &__parent {
+    width: 100%;
+    max-width: 320px;
+    border: 1px solid $border-subtle;
+    border-radius: 10px;
+    background: $bg-surface;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__child {
+    border: 1px dashed $border-default;
+    border-radius: 8px;
+    background: $bg-elevated;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  &__tag {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    color: $text-secondary;
+    background: $color-primary-dim;
+    border: 1px solid $border-faint;
+    border-radius: 4px;
+    padding: 2px 8px;
+    letter-spacing: 0.2px;
+  }
+
+  // ── Trigger ──────────────────────────────────────────────────────────────────
+
+  &__trigger {
+    display: inline-flex;
+    align-items: center;
+    background: $color-primary-dim;
+    border: 1px solid $border-subtle;
+    border-radius: 10px;
+    padding: 8px 20px;
+    color: $text-secondary;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease,
+      background 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &:hover {
+      color: $color-primary-light;
+      border-color: $border-strong;
+      background: $color-primary-subtle;
+      box-shadow: $shadow-glow-sm;
+    }
+  }
+
+  // ── Flecha de escape ─────────────────────────────────────────────────────────
+
+  &__flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 0;
+  }
+
+  &__flow-label {
+    font-size: 11px;
+    color: $text-disabled;
+    letter-spacing: 0.2px;
+  }
+
+  &__arrow {
+    width: 1px;
+    height: 28px;
+    background: linear-gradient(to bottom, $border-subtle, $border-default);
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 6px solid $border-default;
+    }
+  }
+
+  // ── document.body indicator ──────────────────────────────────────────────────
+
+  &__body {
+    width: 100%;
+    max-width: 320px;
+    border: 1px dashed $border-faint;
+    border-radius: 10px;
+    background: $bg-surface;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition:
+      border-color 0.3s ease,
+      background 0.3s ease,
+      box-shadow 0.3s ease;
+
+    &--active {
+      border-color: $border-strong;
+      background: $bg-elevated;
+      box-shadow: $shadow-glow-sm;
+    }
+  }
+
+  &__body-status {
+    font-size: 12px;
+    color: $text-disabled;
+    font-family: 'Courier New', monospace;
+    transition: color 0.3s ease;
+
+    .portal-demo__body--active & {
+      color: $color-secondary;
+    }
+  }
+
+  // ── Contenido del Modal ──────────────────────────────────────────────────────
+
+  &__modal {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 280px;
+    max-width: 420px;
+  }
+
+  &__modal-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: $text-heading;
+    margin: 0;
+  }
+
+  &__modal-text {
+    font-size: 14px;
+    color: $text-primary;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  &__code {
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: $color-secondary;
+    background: $color-primary-dim;
+    border-radius: 4px;
+    padding: 1px 6px;
+  }
+
+  // ── Snippet de código ────────────────────────────────────────────────────────
+
+  &__snippet {
+    background: $bg-surface;
+    border: 1px solid $border-faint;
+    border-radius: 8px;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+  }
+
+  &__snippet-line {
+    display: flex;
+    gap: 2px;
+
+    &--indent {
+      padding-left: 20px;
+    }
+  }
+
+  &__kw {
+    color: $color-primary-light;
+  }
+
+  &__punct {
+    color: $text-secondary;
+  }
+
+  &__var {
+    color: $color-secondary;
+  }
+
+  // ── Botón cerrar del modal ───────────────────────────────────────────────────
+
+  &__modal-close {
+    align-self: flex-end;
+    display: inline-flex;
+    align-items: center;
+    background: $color-primary-dim;
+    border: 1px solid $border-subtle;
+    border-radius: 8px;
+    padding: 8px 20px;
+    color: $text-secondary;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease,
+      background 0.2s ease;
+
+    &:hover {
+      color: $color-primary-light;
+      border-color: $border-strong;
+      background: $color-primary-subtle;
+    }
+  }
+}

@@ -1,0 +1,56 @@
+@use "../../../styles/variables" as *;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.container {
+  position: relative;
+}
+
+.modal {
+  background: $bg-overlay;
+  border: 1px solid $border-default;
+  border-radius: 12px;
+  box-shadow: $shadow-lg, $shadow-glow-sm;
+  padding: 2rem;
+  min-width: 400px;
+  min-height: 200px;
+  max-width: 90vw;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.close {
+  position: absolute;
+  top: -18px;
+  right: -18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: $bg-elevated;
+  border: 1px solid $border-default;
+  color: $text-secondary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+  padding: 0;
+  line-height: 1;
+
+  &:hover {
+    background: $color-primary-hover;
+    border-color: $color-primary;
+    color: $text-heading;
+  }
+}
