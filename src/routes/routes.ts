@@ -1,6 +1,6 @@
 import type { FC } from "react";
 import { mapRoutes } from "./mapRoutes";
-import { Home, Factory, Portal } from "./lazyComponents";
+import { Home, Factory, Portal, Strategy } from "./lazyComponents";
 
 type TRoutes = {
   path: string;
@@ -19,5 +19,9 @@ export const routes: TRoutes[] = [
   {
     path: mapRoutes.portal,
     component: Portal,
+  },
+  {
+    path: mapRoutes.strategy,
+    component: Strategy,
   },
 ];

@@ -1,0 +1,7 @@
+// @ts-nocheck
+export const enum EMatch {
+  ADDITION = "ADDITION",
+  SUBTRACTION = "SUBTRACTION",
+  MULTIPLICATION = "MULTIPLICATION",
+  DIVISION = "DIVISION",
+}
