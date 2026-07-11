@@ -1,5 +1,5 @@
 import type { TPatterns } from "../modules/interface/patterButton";
-import { Factory, Portal } from "./image.constant";
+import { Factory, Portal, Strategy } from "./image.constant";
 
 export const PATTERNS: TPatterns[] = [
   {
@@ -11,5 +11,10 @@ export const PATTERNS: TPatterns[] = [
     name: "Portal",
     route: "/portal",
     image: Portal,
+  },
+  {
+    name: "Strategy",
+    route: "/strategy",
+    image: Strategy,
   },
 ];

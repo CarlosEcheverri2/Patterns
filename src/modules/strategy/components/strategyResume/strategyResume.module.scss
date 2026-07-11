@@ -1,0 +1,92 @@
+@use "../../../../styles/variables" as *;
+
+.strategy-resume {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  height: 100%;
+
+  &__description {
+    font-size: 14px;
+    line-height: 1.7;
+    color: $text-secondary;
+
+    strong {
+      color: $color-primary-light;
+      font-weight: 600;
+    }
+  }
+
+  &__blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 28px;
+  }
+
+  &__block {
+    border-radius: 12px;
+    border: 1px solid $border-subtle;
+    overflow: hidden;
+  }
+
+  &__block-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    background: $bg-elevated;
+    border-bottom: 1px solid $border-faint;
+  }
+
+  &__block-tag {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: $color-primary-light;
+    background: $color-primary-dim;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid $border-subtle;
+  }
+
+  &__block-file {
+    font-size: 11px;
+    font-family: "Courier New", monospace;
+    color: $text-secondary;
+  }
+
+  &__code {
+    margin: 0;
+    padding: 16px 18px;
+    background: $bg-base;
+    font-family: "Courier New", monospace;
+    font-size: 12.5px;
+    line-height: 1.75;
+    color: $text-primary;
+    overflow-x: auto;
+
+    code {
+      display: block;
+    }
+  }
+}
+
+// ─── Tokens de sintaxis ───────────────────────────────────────────────────────
+.kw {
+  color: $color-primary-light;
+} // keywords: export, const, type…
+.str {
+  color: $color-secondary;
+} // strings: "CIRCLE"
+.typ {
+  color: #22d3ee;
+} // types:   EFigure, TFigure…
+.fn {
+  color: #fbbf24;
+} // funciones/componentes
+.cm {
+  color: $text-secondary;
+  font-style: italic;
+} // comentarios
